@@ -1,12 +1,18 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { sampleProduct } from '../../provided/product';
 
+// Optional extension: instead of Math.min/Math.max in JS, the bound could be
+// expressed in styles with height: '35%' plus minHeight: 120 / maxHeight: 280.
+// Trade-off: a percentage height resolves against the parent, not the window,
+// and inside a ScrollView the content has no fixed height, so it would not
+// track the window reliably; the JS clamp is explicit and easy to read out.
 export default function ResponsiveLab() {
-  // TODO M04.1: replace fixed values with live dimensions and responsive decisions.
-  const width = 320;
-  const height = 640;
-  const sideBySide = false;
-  const imageHeight = 180;
+  // Live application-window size in dp; re-renders on rotation or resize.
+  const { width, height } = useWindowDimensions();
+  // Side by side only for wide (>= 600 dp, inclusive) AND landscape-shaped windows.
+  const sideBySide = width >= 600 && width > height;
+  // 35% of the window height, clamped to the 120–280 dp range.
+  const imageHeight = Math.min(280, Math.max(120, height * 0.35));
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text>Window: {Math.round(width)} x {Math.round(height)} dp</Text>
@@ -29,6 +35,6 @@ const styles = StyleSheet.create({
   image: { width: '100%' },
   copy: { gap: 8, flex: 1 },
   title: { fontSize: 22, fontWeight: '600' },
-  row: { /* TODO M04.1: direction and alignment */ },
-  half: { /* TODO M04.1: proportional image width */ },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  half: { width: '45%' },
 });
