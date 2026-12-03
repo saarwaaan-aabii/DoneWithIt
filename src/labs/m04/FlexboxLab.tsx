@@ -27,11 +27,17 @@ const styles = StyleSheet.create({
   stage: { height: 160, backgroundColor: '#efe8dc', padding: 8 },
   block: { width: 48, height: 48, backgroundColor: '#f4bd63' },
   cell: { backgroundColor: '#9ac6cf', minHeight: 48 },
-  center: { /* TODO M04.2: independent case */ },
-  row: { /* TODO M04.2: independent case */ },
-  column: { /* TODO M04.2: independent case */ },
-  self: { /* TODO M04.2: independent case */ },
-  share: { /* TODO M04.2: independent case */ },
-  one: { /* TODO M04.2: independent case */ },
-  two: { /* TODO M04.2: independent case */ },
+  center: { justifyContent: 'center', alignItems: 'center' },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  column: { flexDirection: 'column', gap: 8, alignItems: 'flex-start' },
+  // alignSelf is set on B's own style only, so it overrides the parent's
+  // alignItems for B alone; A keeps the column's flex-start alignment.
+  self: { alignSelf: 'flex-end' },
+  share: { flexDirection: 'row', gap: 8 },
+  // flex: n gives flexGrow n, flexShrink 1, flexBasis 0, so the width left after
+  // padding and the 8 dp gap is split exactly 1:2.
+  // Optional extension: width: '33%' / '67%' would also look 1:2, but
+  // percentages ignore the gap, so the row would overflow on narrow windows.
+  one: { flex: 1 },
+  two: { flex: 2 },
 });
