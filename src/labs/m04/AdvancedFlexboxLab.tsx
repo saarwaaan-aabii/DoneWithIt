@@ -36,9 +36,19 @@ const styles = StyleSheet.create({
   growthRow: { flexDirection: 'row', gap: 8 },
   growthItem: { backgroundColor: '#f4bd63', minHeight: 48 },
   lineItem: { width: '40%', height: 40, backgroundColor: '#9ac6cf' },
-  wrap: { /* TODO M04.3: case rules */ },
-  copy: { /* TODO M04.3: case rules */ },
-  first: { /* TODO M04.3: case rules */ },
-  second: { /* TODO M04.3: case rules */ },
-  lines: { height: 280, /* TODO M04.3: case rules */ },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  // Start from 0 width, take all space left beside the 80 dp image, and shrink
+  // (text wraps) instead of pushing the row wider than the screen.
+  copy: { flexBasis: 0, flexGrow: 1, flexShrink: 1 },
+  // Both start at 160 dp. Surplus above 320 + gap is split 1:2; on narrow
+  // windows both shrink equally (same shrink factor and basis).
+  first: { flexBasis: 160, flexGrow: 1, flexShrink: 1 },
+  second: { flexBasis: 160, flexGrow: 2, flexShrink: 1 },
+  // 40%-wide items wrap two per line, so 6 items always give 3 lines.
+  // alignContent spreads the wrapped LINES over the 280 dp height (first at
+  // top, last at bottom); alignItems would only align items inside each line.
+  // Optional extension: alignContent: 'space-around' would also add space
+  // above the first and below the last line, but then the last line no
+  // longer sits at the bottom of the stage.
+  lines: { height: 280, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'space-between' },
 });
